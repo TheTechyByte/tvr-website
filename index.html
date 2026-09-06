@@ -1,542 +1,863 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TrueVndr | Local Discovery Platform for Vendors</title>
-    <meta name="description" content="Join TrueVndr to make your products go public in your city instantly. No followers needed, no high ad costs. Post offers and get local walk-ins.">
+    <title>Truevndr Business | Local Discovery Platform</title>
+    <meta name="description" content="Truevndr gives local businesses a platform to showcase products, services, and storefronts directly to local customers. Join Truevndr Business today.">
     
     <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg">
     <link rel="apple-touch-icon" href="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg">
     
-    <!-- Google Fonts: Plus Jakarta Sans -->
+    <!-- Premium Font: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Phosphor Icons for premium SVG icons -->
+    <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            dark: '#7B2C3D',
-                            light: '#D35A7C',
-                            50: '#Fdf2f5',
-                            100: '#Fbe5eb',
-                            900: '#4A1723'
-                        }
-                    },
-                    boxShadow: {
-                        'premium': '0 10px 40px -10px rgba(123, 44, 61, 0.15)',
-                        'premium-hover': '0 20px 40px -10px rgba(123, 44, 61, 0.25)',
-                    },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-                        'spin-slow': 'spin 3s linear infinite',
-                        'bounce-slow': 'bounce 2s infinite',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        /* Custom Styles for interactions and polish */
-        body { font-family: 'Plus Jakarta Sans', sans-serif; -webkit-font-smoothing: antialiased; }
+        /* ==========================================================================
+           1. VARIABLES & DESIGN SYSTEM
+           ========================================================================== */
+        :root {
+            /* Colors */
+            --bg-primary: #F8FAFC;
+            --bg-secondary: #FFFFFF;
+            --surface: #FFFFFF;
+            --surface-elevated: rgba(255, 255, 255, 0.8);
+            
+            --text-primary: #0F172A;
+            --text-secondary: #475569;
+            --text-muted: #94A3B8;
+            
+            --border: #E2E8F0;
+            --border-light: #F1F5F9;
+            
+            --brand-dark: #7B2C3D;
+            --brand-light: #D35A7C;
+            --brand-accent: #D35A7C;
+            --brand-accent-hover: #B84766;
+            --brand-surface: #FDF2F5;
+            
+            --success: #10B981;
+            --success-surface: #D1FAE5;
+            --warning: #F59E0B;
+            --error: #EF4444;
+
+            /* Gradients */
+            --brand-gradient: linear-gradient(135deg, var(--brand-dark) 0%, var(--brand-light) 100%);
+            --premium-gradient: linear-gradient(180deg, #ffffff 0%, #FDF2F5 100%);
+
+            /* Typography */
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+            --text-xs: clamp(0.75rem, 0.7vw + 0.5rem, 0.875rem);
+            --text-sm: clamp(0.875rem, 0.8vw + 0.5rem, 1rem);
+            --text-base: clamp(1rem, 1vw + 0.5rem, 1.125rem);
+            --text-lg: clamp(1.125rem, 1.2vw + 0.5rem, 1.25rem);
+            --text-xl: clamp(1.25rem, 1.5vw + 0.5rem, 1.5rem);
+            --text-2xl: clamp(1.5rem, 2vw + 0.5rem, 2rem);
+            --text-3xl: clamp(2rem, 3vw + 0.5rem, 2.5rem);
+            --text-4xl: clamp(2.5rem, 4vw + 0.5rem, 3.5rem);
+            --text-5xl: clamp(3rem, 5vw + 1rem, 4.5rem);
+
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-24: 6rem;
+            --space-32: 8rem;
+
+            /* Borders & Shadows */
+            --radius-sm: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            --radius-2xl: 2rem;
+            --radius-full: 9999px;
+            
+            --shadow-sm: 0 2px 4px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.02);
+            --shadow-md: 0 10px 15px -3px rgba(15, 23, 42, 0.04), 0 4px 6px -2px rgba(15, 23, 42, 0.02);
+            --shadow-lg: 0 20px 25px -5px rgba(15, 23, 42, 0.05), 0 10px 10px -5px rgba(15, 23, 42, 0.02);
+            --shadow-premium: 0 20px 40px -10px rgba(211, 90, 124, 0.25);
+            --shadow-premium-hover: 0 30px 50px -15px rgba(123, 44, 61, 0.35);
+
+            /* Layout */
+            --container-width: 1200px;
+            --header-height: 80px;
+
+            /* Transitions */
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* ==========================================================================
+           2. RESET & BASE
+           ========================================================================== */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            font-family: var(--font-sans); color: var(--text-primary);
+            background-color: var(--bg-primary); line-height: 1.6;
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+        }
+
+        body.no-scroll { overflow: hidden; }
+        body { overflow-x: hidden; position: relative; }
         
-        /* Glassmorphism Header */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(123, 44, 61, 0.08);
+        body::before {
+            content: ''; position: absolute; inset: 0; z-index: -1;
+            background-image: radial-gradient(var(--border) 1px, transparent 1px);
+            background-size: 32px 32px; opacity: 0.4; pointer-events: none;
         }
 
-        /* Mobile Menu Transition */
-        #mobile-menu {
-            transform-origin: top;
-            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
-        }
-        #mobile-menu.menu-hidden {
-            opacity: 0;
-            transform: scaleY(0.95);
-            visibility: hidden;
-            pointer-events: none;
-        }
-        #mobile-menu.menu-visible {
-            opacity: 1;
-            transform: scaleY(1);
-            visibility: visible;
-            pointer-events: auto;
+        a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+        ul, ol { list-style: none; }
+        img, picture, video, canvas, svg { display: block; max-width: 100%; height: auto; }
+        button, input, textarea, select { font: inherit; border: none; background: none; outline: none; }
+        button { cursor: pointer; }
+
+        h1, h2, h3, h4, h5, h6 { line-height: 1.15; font-weight: 800; letter-spacing: -0.03em; color: var(--text-primary); }
+        p { color: var(--text-secondary); margin-bottom: var(--space-4); }
+
+        /* ==========================================================================
+           3. GLOBAL LOADER
+           ========================================================================== */
+        #global-loader {
+            position: fixed; inset: 0; z-index: 9999; background-color: var(--bg-primary);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        /* Scroll Reveal Utility */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .loader-icon-container { position: relative; margin-bottom: var(--space-6); animation: float 3s ease-in-out infinite; }
+        .loader-glow { position: absolute; inset: -20px; background: var(--brand-light); opacity: 0.3; filter: blur(30px); border-radius: 50%; }
+        .loader-icon { width: 100px; height: 100px; border-radius: 50%; position: relative; z-index: 10; box-shadow: var(--shadow-premium); overflow: hidden; background: #fff; padding: 4px; border: 1px solid rgba(211,90,124,0.2); }
+        .loader-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        
+        .loader-text { display: flex; align-items: center; gap: 8px; color: var(--brand-dark); font-weight: 800; letter-spacing: 0.25em; text-transform: uppercase; font-size: 11px; }
+        .loader-dot { width: 6px; height: 6px; background-color: var(--brand-light); border-radius: 50%; animation: pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.5); } }
+
+        /* ==========================================================================
+           4. LAYOUT & UTILITIES
+           ========================================================================== */
+        .container { width: 100%; max-width: var(--container-width); margin: 0 auto; padding: 0 var(--space-6); }
+        .section { padding: var(--space-24) 0; position: relative; }
+        .section-alt { background-color: var(--bg-secondary); border-top: 1px solid rgba(226, 232, 240, 0.5); border-bottom: 1px solid rgba(226, 232, 240, 0.5); }
+        .grid { display: grid; gap: var(--space-8); }
+        @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+        .text-center { text-align: center; }
+        .text-brand { color: var(--brand-dark); }
+        .text-gradient { background: var(--brand-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+        .section-header { max-width: 700px; margin: 0 auto var(--space-16) auto; text-align: center; }
+        .section-label { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: var(--brand-dark); margin-bottom: var(--space-4); background: var(--brand-surface); padding: var(--space-2) var(--space-4); border-radius: var(--radius-full); box-shadow: 0 2px 10px rgba(211,90,124,0.1); border: 1px solid rgba(211,90,124,0.15); }
+        .section-title { font-size: var(--text-3xl); margin-bottom: var(--space-4); }
+        .section-desc { font-size: var(--text-lg); color: var(--text-secondary); }
+
+        /* ==========================================================================
+           5. COMPONENTS (Buttons & Cards)
+           ========================================================================== */
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: var(--space-3) var(--space-6); border-radius: var(--radius-xl); font-weight: 700; font-size: var(--text-sm); transition: all var(--transition-normal); text-align: center; cursor: pointer; }
+        .btn:active { transform: scale(0.98); }
+        
+        .btn-primary { background: var(--brand-gradient); color: #FFFFFF; box-shadow: var(--shadow-premium); border: 1px solid rgba(255,255,255,0.1); }
+        .btn-primary:hover { box-shadow: var(--shadow-premium-hover); transform: translateY(-3px); }
+        
+        .btn-secondary { background-color: var(--surface); color: var(--text-primary); border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .btn-secondary:hover { border-color: var(--brand-light); color: var(--brand-dark); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+        
+        .btn-outline { background-color: transparent; color: var(--brand-dark); border: 2px solid rgba(211,90,124,0.3); }
+        .btn-outline:hover { background-color: var(--brand-surface); border-color: var(--brand-dark); transform: translateY(-2px); }
+
+        .card { background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-radius: 24px; padding: var(--space-8); border: 1px solid rgba(255,255,255,0.8); box-shadow: var(--shadow-lg); transition: all var(--transition-normal); height: 100%; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-premium); border-color: var(--brand-surface); background: var(--surface); }
+
+        /* ==========================================================================
+           6. NAVIGATION
+           ========================================================================== */
+        .navbar { position: fixed; top: 0; left: 0; width: 100%; height: var(--header-height); z-index: 100; transition: all var(--transition-normal); background: transparent; border-bottom: 1px solid transparent; }
+        .navbar.scrolled { background: rgba(255, 255, 255, 0.85); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(226, 232, 240, 0.8); box-shadow: var(--shadow-sm); }
+        .nav-container { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+        
+        /* Adjusted Gap Here for Top Logo */
+        .brand-logo { display: flex; align-items: center; gap: 6px; transition: transform var(--transition-normal); }
+        .brand-logo:hover { transform: scale(1.05); }
+        .brand-logo img.logo-mark { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-md); border: 2px solid #fff; }
+        .brand-logo img.logo-text { height: 26px; width: auto; }
+
+        .nav-links { display: none; align-items: center; gap: var(--space-8); }
+        .nav-link { font-weight: 600; color: var(--text-secondary); font-size: 14px; transition: color var(--transition-fast); }
+        .nav-link:hover, .nav-link.active { color: var(--brand-dark); }
+        .nav-cta { display: none; }
+
+        .mobile-menu-btn { display: block; font-size: var(--text-2xl); color: var(--text-primary); padding: var(--space-2); z-index: 101; background: var(--bg-primary); border-radius: var(--radius-md); border: 1px solid var(--border); }
+        .mobile-menu { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(20px); z-index: 99; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--space-6); opacity: 0; pointer-events: none; transition: opacity var(--transition-normal); }
+        .mobile-menu.active { opacity: 1; pointer-events: auto; }
+        .mobile-menu .nav-link { font-size: var(--text-2xl); color: var(--text-primary); font-weight: 700; }
+
+        @media (min-width: 900px) { .nav-links, .nav-cta { display: flex; } .mobile-menu-btn { display: none; } }
+
+        /* ==========================================================================
+           7. HERO SECTION
+           ========================================================================== */
+        .hero { padding-top: calc(var(--header-height) + var(--space-24)); padding-bottom: var(--space-24); overflow: hidden; position: relative; }
+        .hero::before { content: ''; position: absolute; top: -10%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, var(--brand-light) 0%, transparent 70%); opacity: 0.15; filter: blur(60px); z-index: -1; animation: pulse 8s infinite alternate; }
+        .hero::after { content: ''; position: absolute; bottom: -10%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, var(--brand-dark) 0%, transparent 70%); opacity: 0.1; filter: blur(60px); z-index: -1; animation: pulse 10s infinite alternate-reverse; }
+
+        .hero-grid { display: grid; gap: var(--space-16); align-items: center; }
+        @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.1fr 0.9fr; } }
+        .hero-content h1 { font-size: var(--text-5xl); margin-bottom: var(--space-6); line-height: 1.1; }
+        .hero-content p { font-size: var(--text-lg); margin-bottom: var(--space-12); max-width: 550px; color: var(--text-secondary); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+
+        .discovery-ui-wrapper { position: relative; perspective: 1200px; animation: float 6s ease-in-out infinite; }
+        .discovery-ui { background: rgba(255, 255, 255, 0.85); backdrop-filter: saturate(180%) blur(20px); border-radius: 32px; border: 1px solid rgba(255,255,255,1); box-shadow: 0 25px 50px -12px rgba(123, 44, 61, 0.25), 0 0 0 10px rgba(255,255,255,0.4); overflow: hidden; width: 100%; max-width: 360px; margin: 0 auto; transform: rotateY(-8deg) rotateX(8deg); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        .discovery-ui:hover { transform: rotateY(0) rotateX(0) scale(1.02); animation-play-state: paused; }
+        .dui-header { padding: var(--space-6) var(--space-6) var(--space-4) var(--space-6); border-bottom: 1px solid rgba(226,232,240,0.5); display: flex; justify-content: space-between; align-items: center; }
+        .dui-search { margin: var(--space-4) var(--space-6); display: flex; align-items: center; background: var(--bg-primary); padding: 12px 16px; border-radius: var(--radius-xl); border: 1px solid var(--border-light); gap: var(--space-3); box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+        .dui-search input { width: 100%; font-size: var(--text-sm); font-weight: 500; }
+        .dui-cats { display: flex; gap: var(--space-2); padding: 0 var(--space-6) var(--space-4) var(--space-6); overflow-x: auto; scrollbar-width: none; }
+        .dui-cats::-webkit-scrollbar { display: none; }
+        .dui-cat-chip { padding: 8px 16px; border-radius: var(--radius-full); background: var(--surface); border: 1px solid var(--border); font-size: 12px; font-weight: 700; white-space: nowrap; cursor: pointer; transition: all var(--transition-fast); }
+        .dui-cat-chip.active { background: var(--brand-gradient); color: white; border: none; box-shadow: 0 4px 10px rgba(211,90,124,0.3); }
+        .dui-results { padding: 0 var(--space-6) var(--space-6) var(--space-6); display: flex; flex-direction: column; gap: var(--space-4); max-height: 320px; overflow-y: auto; }
+        
+        .dui-card { display: flex; gap: var(--space-4); padding: var(--space-3); border-radius: 20px; background: var(--surface); border: 1px solid transparent; box-shadow: var(--shadow-sm); transition: all var(--transition-fast); cursor: pointer; }
+        .dui-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--brand-surface); }
+        .dui-card-img { width: 64px; height: 64px; border-radius: 16px; background: var(--brand-surface); display: flex; align-items: center; justify-content: center; color: var(--brand-light); font-size: var(--text-3xl); flex-shrink: 0; }
+        .dui-card-info { display: flex; flex-direction: column; justify-content: center; }
+        .dui-card-info h4 { font-size: 14px; margin-bottom: 2px; font-weight: 800; color: var(--text-primary); }
+        .dui-card-info p { font-size: 12px; margin-bottom: 6px; line-height: 1.3; color: var(--text-secondary); }
+        .dui-card-meta { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--brand-dark); font-weight: 700;}
+
+        /* ==========================================================================
+           8. INSTALLATION MODAL (APK GUIDE) - Mobile Responsive
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+            z-index: 10000; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 16px;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .modal-content {
+            background: var(--surface); width: 100%; max-width: 440px;
+            max-height: 95vh; overflow-y: auto;
+            border-radius: 28px; padding: 24px 20px;
+            position: relative; transform: translateY(20px) scale(0.95); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.5);
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+        
+        .modal-close {
+            position: absolute; top: 16px; right: 16px; width: 32px; height: 32px;
+            border-radius: 50%; background: var(--bg-primary); display: flex;
+            align-items: center; justify-content: center; color: var(--text-secondary);
+            transition: all var(--transition-fast); font-size: 16px; border: 1px solid var(--border);
+        }
+        .modal-close:hover { background: var(--brand-surface); color: var(--brand-dark); border-color: var(--brand-light); transform: rotate(90deg); }
+        
+        .modal-header { text-align: center; margin-bottom: 20px; }
+        .modal-header i { font-size: 44px; color: var(--success); margin-bottom: 12px; background: var(--success-surface); padding: 14px; border-radius: 20px; display: inline-block; }
+        .modal-header h3 { font-size: 22px; margin-bottom: 8px; line-height: 1.2; }
+        .modal-header p { font-size: 14px; margin-bottom: 0; color: var(--text-secondary); line-height: 1.4; }
+        
+        .install-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+        .install-step { display: flex; align-items: flex-start; gap: 12px; background: var(--bg-primary); padding: 16px; border-radius: 16px; border: 1px solid var(--border-light); }
+        .install-step-num { width: 26px; height: 26px; border-radius: 50%; background: var(--brand-gradient); color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; flex-shrink: 0; box-shadow: 0 4px 10px rgba(211,90,124,0.3); }
+        .install-step-text { font-size: 13px; color: var(--text-primary); line-height: 1.4; font-weight: 500; }
+        .install-step-text strong { color: var(--brand-dark); font-weight: 800; }
+        
+        .modal-btn { width: 100%; padding: 14px; font-size: 15px; }
+
+        @media (min-width: 480px) {
+            .modal-content { padding: 32px; border-radius: 32px; }
+            .modal-close { top: 20px; right: 20px; width: 36px; height: 36px; font-size: 18px; }
+            .modal-header { margin-bottom: 24px; }
+            .modal-header i { font-size: 56px; margin-bottom: 16px; padding: 16px; border-radius: 24px; }
+            .modal-header h3 { font-size: 26px; margin-bottom: 12px; }
+            .modal-header p { font-size: 15px; }
+            .install-steps { gap: 16px; margin-bottom: 32px; }
+            .install-step { gap: 16px; padding: 20px; border-radius: 20px; }
+            .install-step-num { width: 28px; height: 28px; font-size: 13px; margin-top: 2px; }
+            .install-step-text { font-size: 14px; line-height: 1.5; }
+            .modal-btn { padding: 16px; font-size: 16px; }
+        }
+
+        /* ==========================================================================
+           9. HOW IT WORKS & CATEGORIES
+           ========================================================================== */
+        .process-list { display: grid; gap: var(--space-8); position: relative; }
+        @media (min-width: 768px) { .process-list { grid-template-columns: repeat(3, 1fr); gap: var(--space-12); } }
+        
+        .process-step { position: relative; padding: var(--space-8); background: var(--surface); border-radius: 24px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); z-index: 1; transition: all var(--transition-normal); }
+        .process-step:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--brand-surface); }
+        .step-number { font-size: 80px; font-weight: 800; color: var(--bg-primary); position: absolute; top: -20px; right: 10px; z-index: -1; transition: color var(--transition-normal); line-height: 1; }
+        .process-step:hover .step-number { color: var(--brand-surface); }
+        .process-step h3 { font-size: 20px; margin: var(--space-4) 0 var(--space-2) 0; }
+        .process-step p { margin-bottom: 0; font-size: 15px; color: var(--text-secondary); }
+        .step-icon { width: 56px; height: 56px; border-radius: 16px; background: var(--brand-surface); color: var(--brand-dark); display: flex; align-items: center; justify-content: center; font-size: 28px; }
+
+        .journey-flow { display: flex; flex-direction: column; gap: var(--space-6); align-items: center; margin-top: var(--space-16); background: rgba(255,255,255,0.6); backdrop-filter: blur(10px); padding: var(--space-8); border-radius: 32px; border: 1px solid rgba(255,255,255,0.8); box-shadow: var(--shadow-md); }
+        @media (min-width: 768px) { .journey-flow { flex-direction: row; justify-content: space-between; padding: var(--space-12); } }
+        .journey-step { display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; flex: 1; }
+        .journey-step h4 { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-top: var(--space-4); }
+        .journey-icon { width: 72px; height: 72px; border-radius: 24px; background: var(--surface); color: var(--brand-dark); display: flex; align-items: center; justify-content: center; font-size: 32px; border: 1px solid var(--border-light); box-shadow: var(--shadow-sm); z-index: 2; transition: all var(--transition-fast); }
+        .journey-step:hover .journey-icon { transform: scale(1.1) translateY(-5px); box-shadow: var(--shadow-premium); border-color: var(--brand-light); color: var(--brand-light); }
+        .journey-arrow { display: none; color: var(--border); font-size: 24px; }
+        @media (min-width: 768px) { .journey-arrow { display: block; margin: 0 var(--space-2); } }
+
+        .category-tabs { display: flex; justify-content: center; gap: var(--space-4); margin-bottom: var(--space-12); flex-wrap: wrap; background: var(--bg-primary); padding: 8px; border-radius: var(--radius-full); width: fit-content; margin-left: auto; margin-right: auto; border: 1px solid var(--border-light); }
+        .cat-tab { padding: 12px 24px; border-radius: var(--radius-full); font-weight: 700; font-size: 15px; color: var(--text-secondary); cursor: pointer; transition: all var(--transition-normal); display: flex; align-items: center; gap: 8px; }
+        .cat-tab.active { background: var(--surface); color: var(--brand-dark); box-shadow: var(--shadow-sm); }
+        .cat-tab:hover:not(.active) { color: var(--text-primary); }
+        
+        .category-pane { display: none; animation: fadeIn 0.4s ease forwards; }
+        .category-pane.active { display: block; }
+        .biz-type-list { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--space-6); }
+        .biz-type-chip { padding: 8px 16px; background: var(--bg-primary); border: 1px solid var(--border); border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--text-secondary); transition: all var(--transition-fast); }
+        .biz-type-chip:hover { background: var(--surface); border-color: var(--brand-light); color: var(--brand-dark); transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+
+        /* ==========================================================================
+           10. SHOWCASE & VERIFICATION
+           ========================================================================== */
+        .showcase-container { display: grid; gap: var(--space-8); }
+        @media (min-width: 768px) { .showcase-container { grid-template-columns: 1fr 1fr; } }
+        .showcase-block { background: var(--surface); border-radius: 24px; overflow: hidden; border: 1px solid var(--border-light); box-shadow: var(--shadow-lg); transition: all var(--transition-normal); }
+        .showcase-block:hover { transform: translateY(-5px); box-shadow: var(--shadow-premium); }
+        .showcase-header { padding: var(--space-6) var(--space-8); border-bottom: 1px solid var(--border-light); background: rgba(248, 250, 252, 0.5); }
+        .showcase-header h3 { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+        .showcase-header i { font-size: 28px; }
+        .showcase-rules { padding: var(--space-8); }
+        .showcase-rules li { position: relative; padding-left: 32px; margin-bottom: 16px; font-size: 15px; color: var(--text-secondary); font-weight: 500; }
+        .showcase-rules li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--success); font-weight: 900; font-size: 18px; }
+        .showcase-rules li.negative::before { content: '×'; color: var(--error); }
+
+        .verified-card { background: var(--premium-gradient); border: 2px solid var(--brand-surface); border-radius: 32px; padding: var(--space-12); position: relative; overflow: hidden; box-shadow: var(--shadow-premium); height: 100%; }
+        .badge-premium { position: absolute; top: 24px; right: 24px; background: var(--brand-gradient); color: #FFF; padding: 6px 16px; border-radius: var(--radius-full); font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(211,90,124,0.3); text-transform: uppercase; letter-spacing: 0.05em; }
+        .feature-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); margin-top: var(--space-8); }
+        @media (min-width: 640px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+        .feature-item { display: flex; align-items: flex-start; gap: 16px; padding: 16px; background: rgba(255,255,255,0.6); border-radius: 16px; border: 1px solid rgba(255,255,255,1); transition: all var(--transition-fast); }
+        .feature-item:hover { background: #fff; transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+        .feature-item i { color: var(--brand-light); font-size: 24px; margin-top: 2px; }
+        .feature-item p { font-weight: 800; color: var(--text-primary); font-size: 15px; margin: 0 0 4px 0; }
+        .feature-item span { display: block; font-size: 13px; color: var(--text-secondary); line-height: 1.4; }
+        
+        .trust-box { background: var(--bg-primary); padding: var(--space-6); border-radius: 20px; border-left: 4px solid var(--success); margin-top: var(--space-8); }
+
+        /* ==========================================================================
+           11. FAQ COMPONENT
+           ========================================================================== */
+        .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-4); }
+        .faq-item { background: var(--surface); border: 1px solid var(--border-light); border-radius: 20px; overflow: hidden; transition: all var(--transition-fast); box-shadow: var(--shadow-sm); }
+        .faq-item:hover { border-color: var(--border); }
+        .faq-item.active { border-color: var(--brand-light); box-shadow: var(--shadow-md); background: #fff; }
+        .faq-question { width: 100%; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; color: var(--text-primary); background: none; cursor: pointer; text-align: left; }
+        .faq-icon { color: var(--text-muted); transition: transform var(--transition-normal); font-size: 20px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); color: var(--brand-dark); }
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        .faq-answer-inner { padding: 0 24px 24px 24px; color: var(--text-secondary); font-size: 15px; line-height: 1.6; }
+
+        /* ==========================================================================
+           12. REGISTRATION SECTION
+           ========================================================================== */
+        .registration-wrapper { background: var(--premium-gradient); border-radius: 40px; padding: var(--space-12); border: 1px solid rgba(211,90,124,0.1); box-shadow: var(--shadow-premium); position: relative; overflow: hidden; }
+        .reg-bg-blob { position: absolute; top: -150px; right: -150px; width: 600px; height: 600px; background: radial-gradient(circle, var(--brand-light) 0%, transparent 70%); opacity: 0.15; filter: blur(60px); z-index: 0; }
+        .registration-grid { display: grid; gap: var(--space-12); align-items: center; position: relative; z-index: 1; }
+        @media (min-width: 1024px) { .registration-grid { grid-template-columns: 1.2fr 0.8fr; padding: var(--space-6); gap: var(--space-24); } }
+        
+        .reg-content h2 { font-size: 40px; margin-bottom: var(--space-6); line-height: 1.15; }
+        .reg-content p { font-size: 18px; color: var(--text-secondary); margin-bottom: var(--space-8); max-width: 500px; }
+        .reg-benefits { display: flex; flex-direction: column; gap: 16px; margin-bottom: var(--space-12); }
+        .reg-benefits li { display: flex; align-items: center; gap: 12px; font-size: 16px; font-weight: 700; color: var(--text-primary); }
+        .reg-benefits i { color: var(--brand-light); font-size: 24px; }
+        
+        .reg-form-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); padding: var(--space-12) var(--space-8); border-radius: 32px; box-shadow: 0 25px 50px -12px rgba(123, 44, 61, 0.15); border: 1px solid rgba(255,255,255,1); text-align: center; position: relative; overflow: hidden; }
+        .reg-form-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: var(--brand-gradient); }
+        .form-icon { width: 88px; height: 88px; background: var(--bg-primary); color: var(--brand-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto var(--space-6) auto; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+        .reg-form-card h3 { font-size: 24px; margin-bottom: 12px; }
+
+        /* ==========================================================================
+           13. FOOTER & ANIMATIONS
+           ========================================================================== */
+        .footer { background-color: #0F172A; color: #FFF; padding: var(--space-24) 0 var(--space-8) 0; position: relative; overflow: hidden; }
+        /* Footer subtle glow */
+        .footer::before { content: ''; position: absolute; top: -200px; left: 50%; transform: translateX(-50%); width: 800px; height: 400px; background: radial-gradient(circle, rgba(211,90,124,0.1) 0%, transparent 70%); filter: blur(50px); pointer-events: none; }
+        
+        .footer-grid { display: grid; gap: var(--space-12); margin-bottom: var(--space-16); position: relative; z-index: 1; }
+        @media (min-width: 768px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr; } }
+        .footer-brand p { color: #94A3B8; max-width: 320px; font-size: 15px; }
+        .footer-title { font-size: 18px; margin-bottom: 20px; color: #FFF; font-weight: 800; }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: #94A3B8; transition: all var(--transition-fast); font-weight: 500; font-size: 15px; }
+        .footer-links a:hover { color: #FFF; transform: translateX(4px); }
+        .footer-bottom { padding-top: var(--space-8); border-top: 1px solid rgba(255,255,255,0.1); display: flex; flex-direction: column; gap: var(--space-4); text-align: center; color: #64748B; font-size: 14px; position: relative; z-index: 1; }
+        @media (min-width: 768px) { .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; } }
+
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* SVG blob background */
-        .bg-blob {
-            position: absolute; width: 600px; height: 600px;
-            background: linear-gradient(135deg, #D35A7C 0%, #7B2C3D 100%);
-            filter: blur(80px); opacity: 0.15; border-radius: 50%; z-index: -1;
-        }
-        
-        /* Hide scrollbar for horizontal scroll areas but allow functionality */
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
-<!-- Initial overflow-hidden prevents scrolling while loader is active -->
-<body class="bg-slate-50 text-slate-800 overflow-x-hidden overflow-y-hidden">
+<body class="no-scroll">
 
-    <!-- Global Loading Screen -->
-    <div id="global-loader" class="fixed inset-0 z-[9999] bg-white flex flex-col items-center justify-center transition-opacity duration-700 ease-in-out">
-        <div class="relative flex flex-col items-center">
-            <!-- Pulsing/Bouncing Logo -->
-            <div class="animate-bounce-slow mb-6 relative">
-                <!-- Glow effect behind logo -->
-                <div class="absolute inset-0 bg-brand-light opacity-20 blur-xl rounded-full"></div>
-                <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="TrueVndr Loading" class="w-24 h-24 md:w-28 md:h-28 object-cover rounded-full shadow-2xl relative z-10">
+    <!-- Global Loader -->
+    <div id="global-loader">
+        <div class="loader-icon-container">
+            <div class="loader-glow"></div>
+            <div class="loader-icon">
+                <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="Loading Truevndr...">
             </div>
-            <!-- Loading Indicator Text & Dots -->
-            <div class="flex items-center gap-2 text-brand-dark font-bold tracking-[0.2em] uppercase text-xs md:text-sm">
-                <div class="w-2 h-2 rounded-full bg-brand-light animate-ping"></div>
-                Initializing
-                <div class="w-2 h-2 rounded-full bg-brand-light animate-ping" style="animation-delay: 0.3s"></div>
+        </div>
+        <div class="loader-text">
+            <div class="loader-dot"></div>
+            Initializing
+            <div class="loader-dot" style="animation-delay: 0.3s;"></div>
+        </div>
+    </div>
+
+    <!-- Installation Modal -->
+    <div id="installModal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close"><i class="ph ph-x"></i></button>
+            <div class="modal-header">
+                <i class="ph-fill ph-android-logo"></i>
+                <h3>Downloading Truevndr...</h3>
+                <p>Follow these steps to install the app on your Android device.</p>
             </div>
+            
+            <div class="install-steps">
+                <div class="install-step">
+                    <div class="install-step-num">1</div>
+                    <div class="install-step-text">Tap <strong>Download anyway</strong> if your browser shows a security prompt.</div>
+                </div>
+                <div class="install-step">
+                    <div class="install-step-num">2</div>
+                    <div class="install-step-text">Open the downloaded file. If prompted, tap <strong>Settings</strong>.</div>
+                </div>
+                <div class="install-step">
+                    <div class="install-step-num">3</div>
+                    <div class="install-step-text">Turn on <strong>Allow from this source</strong>, go back, and tap <strong>Install</strong>.</div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary modal-btn" onclick="document.getElementById('installModal').classList.remove('active')">Got it!</button>
         </div>
     </div>
 
     <!-- Navigation -->
-    <header class="fixed w-full top-0 z-50 glass-nav transition-all duration-300">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
-                <!-- Logo with Text -->
-                <a href="#" class="flex-shrink-0 flex items-center gap-3 cursor-pointer transition-transform hover:scale-105 duration-300 z-50">
-                    <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="TrueVndr Logo" class="w-12 h-12 md:w-14 md:h-14 object-cover rounded-full shadow-md">
-                    <img src="Truevndr.png" alt="TrueVndr" class="h-8 md:h-10 w-auto object-contain">
-                </a>
-                
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-8">
-                    <a href="#problem" class="text-slate-600 hover:text-brand-dark font-medium transition-colors">The Problem</a>
-                    <a href="#solution" class="text-slate-600 hover:text-brand-dark font-medium transition-colors">How We Help</a>
-                    <a href="#how-it-works" class="text-slate-600 hover:text-brand-dark font-medium transition-colors">Process</a>
-                </nav>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <!-- Adjusted Gap Here for Top Logo -->
+            <a href="#" class="brand-logo" style="gap: 6px;">
+                <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="Truevndr Icon" class="logo-mark">
+                <img src="Truevndr.png" alt="Truevndr Text" class="logo-text">
+            </a>
+            
+            <div class="nav-links">
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#categories" class="nav-link">Who Can Join</a>
+                <a href="#verified" class="nav-link">Verified</a>
+                <a href="#join" class="nav-link">Register</a>
+            </div>
 
-                <!-- Desktop CTA -->
-                <div class="hidden md:flex z-50">
-                    <a href="#join" class="bg-brand-dark hover:bg-brand-light text-white px-6 py-2.5 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-premium-hover">
-                        Join as Vendor
+            <div class="nav-cta">
+                <a href="#join" class="btn btn-primary">Join as Business</a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#how-it-works" class="nav-link mobile-link">How it Works</a>
+        <a href="#categories" class="nav-link mobile-link">Who Can Join</a>
+        <a href="#verified" class="nav-link mobile-link">Verified</a>
+        <a href="#join" class="nav-link mobile-link">Register</a>
+        <a href="#join" class="btn btn-primary mobile-link" style="margin-top: var(--space-4); width: 80%;">Join as Business</a>
+        <a href="#" class="btn btn-outline mobile-link download-apk-btn" style="margin-top: var(--space-2); width: 80%;">Download APK</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <span class="section-label">Truevndr Business</span>
+                <h1>Your Business Deserves to Be <span class="text-gradient">Discovered.</span></h1>
+                <p>Whether you run a local shop, restaurant, boutique, salon, or service business — Truevndr gives you a place to showcase what you do directly to customers in your city.</p>
+                <div class="hero-actions">
+                    <a href="#join" class="btn btn-primary" style="padding: 16px 24px; font-size: 16px;">Create Business Profile</a>
+                    <a href="#" class="btn btn-secondary download-apk-btn" style="padding: 16px 24px; font-size: 16px;">
+                        <i class="ph-fill ph-android-logo text-brand" style="font-size: 22px;"></i> Download App
                     </a>
                 </div>
-
-                <!-- Mobile menu button -->
-                <div class="md:hidden flex items-center z-50">
-                    <button id="mobile-menu-btn" class="text-slate-600 hover:text-brand-dark focus:outline-none p-2 bg-slate-100 rounded-lg">
-                        <i class="ph ph-list text-2xl"></i>
-                    </button>
-                </div>
             </div>
-        </div>
 
-        <!-- Mobile Nav Dropdown -->
-        <div id="mobile-menu" class="menu-hidden md:hidden absolute top-20 left-0 w-full bg-white/95 backdrop-blur-xl border-b border-slate-100 shadow-xl pb-6">
-            <div class="px-4 pt-4 pb-2 space-y-2">
-                <a href="#problem" class="block text-slate-700 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 mobile-link">The Problem</a>
-                <a href="#solution" class="block text-slate-700 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 mobile-link">How We Help</a>
-                <a href="#how-it-works" class="block text-slate-700 font-medium py-3 px-4 rounded-lg hover:bg-slate-50 mobile-link">Process</a>
-                <div class="pt-4 px-2">
-                    <a href="#join" class="block w-full bg-brand-dark text-white text-center rounded-xl font-semibold py-3.5 mobile-link shadow-md">Join as Vendor</a>
+            <!-- Discovery UI Mockup -->
+            <div class="discovery-ui-wrapper reveal" style="transition-delay: 0.2s;">
+                <div class="discovery-ui">
+                    <div class="dui-header">
+                        <div style="display:flex; align-items:center; gap: 10px; font-weight:800; font-size: 15px;">
+                            <i class="ph-fill ph-map-pin text-brand" style="font-size: 18px;"></i> Your City
+                        </div>
+                        <i class="ph-fill ph-user-circle" style="font-size: 28px; color: var(--text-muted);"></i>
+                    </div>
+                    <div class="dui-search">
+                        <i class="ph ph-magnifying-glass" style="font-size: 18px; color: var(--text-muted);"></i>
+                        <input type="text" placeholder="Search local businesses..." readonly>
+                    </div>
+                    <div class="dui-cats" id="mockupCats">
+                        <div class="dui-cat-chip active" data-mock-cat="all">All</div>
+                        <div class="dui-cat-chip" data-mock-cat="fashion">Fashion</div>
+                        <div class="dui-cat-chip" data-mock-cat="food">Food</div>
+                    </div>
+                    <div class="dui-results" id="mockupResults">
+                        <!-- Populated by JS -->
+                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative pt-32 pb-16 md:pt-40 md:pb-24 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div class="bg-blob top-0 right-[-100px] md:right-0"></div>
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
-                <!-- Text Content -->
-                <div class="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left animate-fade-in-up">
+    <!-- How It Works & Get Discovered -->
+    <section id="how-it-works" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Process</span>
+                <h2 class="section-title">How Truevndr Works for Businesses</h2>
+                <p class="section-desc">Truevndr is built around local discovery. Follow these steps to digitize your store.</p>
+            </div>
 
-                    <h1 class="text-5xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 leading-tight mb-6 tracking-tight">
-                        Make your products go public <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-dark to-brand-light">instantly.</span>
-                    </h1>
-                    <p class="text-base md:text-lg text-slate-600 mb-8 leading-relaxed max-w-xl mx-auto lg:mx-0">
-                        No waiting for followers. No expensive Instagram ads. TrueVndr connects your local shop directly with customers in your city actively looking for what you sell.
-                    </p>
-                    <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center lg:justify-start">
-                        <a href="#join" class="w-full sm:w-auto bg-brand-dark hover:bg-brand-light text-white px-8 py-4 rounded-xl font-bold text-center transition-all duration-300 shadow-premium hover:shadow-premium-hover flex items-center justify-center gap-2 text-lg">
-                            Register Your Shop
-                            <i class="ph ph-arrow-right font-bold"></i>
-                        </a>
-                        <a href="#how-it-works" class="w-full sm:w-auto bg-white border-2 border-slate-200 hover:border-brand-dark text-slate-700 px-8 py-4 rounded-xl font-bold text-center transition-all duration-300 flex items-center justify-center gap-2 text-lg">
-                    
-                            See How it Works
-                        </a>
+            <div class="process-list">
+                <div class="process-step reveal">
+                    <div class="step-number">01</div>
+                    <div class="step-icon"><i class="ph ph-user-plus"></i></div>
+                    <h3>Create Profile</h3>
+                    <p>Register your business through the Truevndr Business App and provide your business information.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.1s;">
+                    <div class="step-number">02</div>
+                    <div class="step-icon"><i class="ph ph-squares-four"></i></div>
+                    <h3>Choose Categories</h3>
+                    <p>Select the categories and subcategories that best describe the products or services your business offers.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.2s;">
+                    <div class="step-number">03</div>
+                    <div class="step-icon"><i class="ph ph-book-open"></i></div>
+                    <h3>Build Catalogue</h3>
+                    <p>Add your products and services and showcase them using high-quality images and relevant information.</p>
+                </div>
+                <div class="process-step reveal">
+                    <div class="step-number">04</div>
+                    <div class="step-icon"><i class="ph ph-image"></i></div>
+                    <h3>Showcase Business</h3>
+                    <p>Add quality photographs of your store, products and business offerings to give customers a better understanding.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.1s;">
+                    <div class="step-number">05</div>
+                    <div class="step-icon"><i class="ph ph-magnifying-glass-plus"></i></div>
+                    <h3>Get Discovered</h3>
+                    <p>Customers can discover businesses on Truevndr based on their selected city, categories and what they are looking for.</p>
+                </div>
+                <div class="process-step reveal" style="transition-delay: 0.2s;">
+                    <div class="step-number">06</div>
+                    <div class="step-icon"><i class="ph ph-trend-up"></i></div>
+                    <h3>Keep Growing</h3>
+                    <p>Keep your catalogue updated and utilize platform tools to continuously reach new local customers.</p>
+                </div>
+            </div>
+
+            <!-- Customer Journey Flow -->
+            <div class="journey-flow reveal">
+                <div class="journey-step">
+                    <div class="journey-icon"><i class="ph ph-magnifying-glass"></i></div>
+                    <h4>Discover your business</h4>
+                </div>
+                <i class="ph ph-arrow-right journey-arrow"></i>
+                <div class="journey-step">
+                    <div class="journey-icon"><i class="ph ph-storefront"></i></div>
+                    <h4>Explore your catalogue</h4>
+                </div>
+                <i class="ph ph-arrow-right journey-arrow"></i>
+                <div class="journey-step">
+                    <div class="journey-icon"><i class="ph ph-package"></i></div>
+                    <h4>View your products</h4>
+                </div>
+                <i class="ph ph-arrow-right journey-arrow"></i>
+                <div class="journey-step">
+                    <div class="journey-icon"><i class="ph ph-info"></i></div>
+                    <h4>Learn about what you offer</h4>
+                </div>
+                <i class="ph ph-arrow-right journey-arrow"></i>
+                <div class="journey-step">
+                    <div class="journey-icon"><i class="ph ph-handshake"></i></div>
+                    <h4>Connect with your business</h4>
+                </div>
+            </div>
+            <p class="text-center reveal" style="margin-top: var(--space-8); font-size: 16px; font-weight: 500;">
+                The more useful, accurate and attractive your business profile is, the better it can communicate what your business offers to potential customers.
+            </p>
+        </div>
+    </section>
+
+    <!-- Who Can Join -->
+    <section id="categories" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Eligibility</span>
+                <h2 class="section-title">Who Can Join Truevndr?</h2>
+                <p class="section-desc">Designed for local businesses that want to showcase their products, services and business to customers in their city.</p>
+            </div>
+
+            <div class="category-tabs reveal">
+                <div class="cat-tab active" data-target="cat-fashion"><i class="ph ph-t-shirt"></i> Fashion</div>
+                <div class="cat-tab" data-target="cat-food"><i class="ph ph-hamburger"></i> Food</div>
+                <div class="cat-tab" data-target="cat-lifestyle"><i class="ph ph-scissors"></i> Lifestyle & Services</div>
+            </div>
+
+            <div class="category-content reveal">
+                <div class="card category-pane active" id="cat-fashion">
+                    <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+                        <div class="step-icon" style="background:var(--bg-primary);"><i class="ph-fill ph-t-shirt"></i></div>
+                        <h3 style="font-size: 24px; margin: 0;">Fashion Businesses</h3>
+                    </div>
+                    <p style="font-size: 16px;">Clothing and accessory retailers can utilize Truevndr to display new arrivals and in-store inventory directly to interested local buyers.</p>
+                    <div class="biz-type-list">
+                        <span class="biz-type-chip">Clothing stores</span>
+                        <span class="biz-type-chip">Boutiques</span>
+                        <span class="biz-type-chip">Footwear stores</span>
+                        <span class="biz-type-chip">Jewellery businesses</span>
+                        <span class="biz-type-chip">Fashion accessory stores</span>
+                        <span class="biz-type-chip">Tailors</span>
+                        <span class="biz-type-chip">Saree stores</span>
                     </div>
                 </div>
 
-                <!-- Hero Graphic (Abstract UI Mockup) -->
-                <div class="relative w-full max-w-[340px] md:max-w-md mx-auto animate-fade-in-up mt-8 lg:mt-0" style="animation-delay: 0.2s;">
-                    <div class="relative w-full aspect-[4/5] bg-white rounded-3xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col">
-                        <!-- Mock App Header -->
-                        <div class="p-4 md:p-5 border-b border-slate-50 bg-slate-50/50 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <i class="ph-fill ph-map-pin text-brand-dark text-xl md:text-2xl"></i>
-                                <span class="font-bold text-sm md:text-base">Discover Local</span>
-                            </div>
-                            <!-- Mock User Avatar -->
-                            <div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden border border-slate-300">
-                                <i class="ph-fill ph-user text-slate-400 text-lg"></i>
-                            </div>
-                        </div>
-                        <!-- Mock App Body -->
-                        <div class="p-4 md:p-5 flex-1 bg-slate-50 relative hide-scrollbar overflow-y-auto">
-                            <div class="space-y-4">
-                                <!-- Search bar with placeholder -->
-                                <div class="w-full h-10 bg-white rounded-lg shadow-sm border border-slate-100 flex items-center px-4">
-                                    <i class="ph ph-magnifying-glass text-slate-400 text-lg"></i>
-                                    <span class="text-xs text-slate-400 ml-2">Search in Nagpur...</span>
-                                </div>
-
-                                <!-- Offer Card 1: Sitabuldi Kicks -->
-                                <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden transition-transform hover:-translate-y-1 duration-300 cursor-pointer">
-                                    <div class="absolute top-0 right-0 bg-brand-light text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded-bl-lg">20% OFF</div>
-                                    <div class="flex gap-3 md:gap-4">
-                                        <div class="w-14 h-14 md:w-16 md:h-16 bg-brand-50 rounded-lg flex items-center justify-center text-brand-light shrink-0">
-                                            <i class="ph ph-sneaker text-2xl md:text-3xl"></i>
-                                        </div>
-                                        <div class="flex-1 py-1 flex flex-col justify-center">
-                                            <h4 class="font-bold text-slate-800 text-xs md:text-sm leading-tight mb-1">Sitabuldi Kicks</h4>
-                                            <p class="text-[10px] md:text-xs text-slate-500 mb-1.5 line-clamp-1">Premium sneakers & casuals</p>
-                                            <div class="flex items-center gap-1 text-[9px] md:text-[10px] font-semibold text-brand-light">
-                                                <i class="ph-fill ph-map-pin"></i> Sitabuldi • 1.2 km away
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- Offer Card 2: Dharampeth Ethnic -->
-                                <div class="bg-white p-3 md:p-4 rounded-xl shadow-sm border border-slate-100 relative overflow-hidden transition-transform hover:-translate-y-1 duration-300 cursor-pointer">
-                                    <div class="absolute top-0 right-0 bg-brand-dark text-white text-[10px] md:text-xs font-bold px-2 py-1 rounded-bl-lg">NEW ARRIVAL</div>
-                                    <div class="flex gap-3 md:gap-4">
-                                        <div class="w-14 h-14 md:w-16 md:h-16 bg-slate-100 rounded-lg flex items-center justify-center text-slate-500 shrink-0">
-                                            <i class="ph ph-t-shirt text-2xl md:text-3xl"></i>
-                                        </div>
-                                        <div class="flex-1 py-1 flex flex-col justify-center">
-                                            <h4 class="font-bold text-slate-800 text-xs md:text-sm leading-tight mb-1">Dharampeth Ethnic</h4>
-                                            <p class="text-[10px] md:text-xs text-slate-500 mb-1.5 line-clamp-1">Festive kurtas & designer dresses</p>
-                                            <div class="flex items-center gap-1 text-[9px] md:text-[10px] font-semibold text-brand-dark">
-                                                <i class="ph-fill ph-map-pin"></i> Dharampeth • 3.5 km away
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="card category-pane" id="cat-food">
+                    <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+                        <div class="step-icon" style="background:var(--bg-primary);"><i class="ph-fill ph-hamburger"></i></div>
+                        <h3 style="font-size: 24px; margin: 0;">Food Businesses</h3>
                     </div>
-                    
-                    <!-- Decorative Elements (Hidden on tiny screens) -->
-                    <div class="hidden sm:flex absolute -bottom-6 -left-6 bg-brand-dark text-white p-4 rounded-2xl shadow-xl items-center gap-4 border-4 border-slate-50 z-10">
-                        <div class="bg-white/20 p-2 rounded-lg"><i class="ph ph-users-three text-2xl"></i></div>
-                        <div>
-                            <p class="text-xs text-brand-100 font-medium">Customer Walk-ins</p>
-                            <p class="font-bold text-xl">+340%</p>
-                        </div>
+                    <p style="font-size: 16px;">Food establishments can showcase their menus, dining ambiance, and special items to attract local food enthusiasts.</p>
+                    <div class="biz-type-list">
+                        <span class="biz-type-chip">Restaurants</span>
+                        <span class="biz-type-chip">Cafes</span>
+                        <span class="biz-type-chip">Bakeries</span>
+                        <span class="biz-type-chip">Sweet shops</span>
+                        <span class="biz-type-chip">Food outlets</span>
+                        <span class="biz-type-chip">Tiffin services</span>
+                        <span class="biz-type-chip">Caterers</span>
+                        <span class="biz-type-chip">Beverage businesses</span>
+                        <span class="biz-type-chip">Food trucks</span>
+                        <span class="biz-type-chip">Ice cream parlours</span>
+                    </div>
+                </div>
+
+                <div class="card category-pane" id="cat-lifestyle">
+                    <div style="display:flex; align-items:center; gap: 16px; margin-bottom: 20px;">
+                        <div class="step-icon" style="background:var(--bg-primary);"><i class="ph-fill ph-scissors"></i></div>
+                        <h3 style="font-size: 24px; margin: 0;">Lifestyle & Service Businesses</h3>
+                    </div>
+                    <p style="font-size: 16px;">Service providers and lifestyle retailers can highlight their facilities, expertise, and comprehensive service offerings.</p>
+                    <div class="biz-type-list">
+                        <span class="biz-type-chip">Salons</span>
+                        <span class="biz-type-chip">Beauty businesses</span>
+                        <span class="biz-type-chip">Gyms</span>
+                        <span class="biz-type-chip">Fitness centres</span>
+                        <span class="biz-type-chip">Electronics stores</span>
+                        <span class="biz-type-chip">Home & living businesses</span>
+                        <span class="biz-type-chip">Automobile businesses</span>
+                        <span class="biz-type-chip">Repair services</span>
+                        <span class="biz-type-chip">Professional services</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- The Problem Section -->
-    <section id="problem" class="py-16 md:py-24 bg-white border-y border-slate-100 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16 reveal">
-                <h2 class="text-brand-dark font-bold tracking-wide uppercase text-xs md:text-sm mb-3">The Problem</h2>
-                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 md:mb-6 leading-tight">Great products, invisible to the city.</h3>
-                <p class="text-base md:text-lg text-slate-600">
-                    You have amazing inventory. But customers looking for clothes, jewellery, or home goods don't know you exist. You're forced to rely on systems that are rigged against local shops.
-                </p>
+    <!-- Image Showcase Guidelines -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Presentation</span>
+                <h2 class="section-title">Showcase Your Business at Its Best</h2>
+                <p class="section-desc">Your images are one of the first things customers see. Use clear, well-lit and high-quality photographs that accurately represent your business, products and services.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
-                <!-- Problem 1 -->
-                <div class="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-100 reveal hover:shadow-lg transition-shadow">
-                    <div class="block w-16 h-16 mb-6 rounded-2xl overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                        <img src="Camera.jpeg" alt="The Follower Trap" class="w-full h-full object-cover">
+            <div class="showcase-container">
+                <div class="showcase-block reveal">
+                    <div class="showcase-header">
+                        <h3><i class="ph-fill ph-storefront text-brand"></i> For Store Images</h3>
                     </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-3">The "Follower" Trap</h4>
-                    <p class="text-sm md:text-base text-slate-600">
-                        Building an audience on social media takes months. If you don't have thousands of followers, nobody sees your daily updates or new arrivals.
-                    </p>
-                </div>
-                
-                <!-- Problem 2 -->
-                <div class="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-100 reveal delay-100 hover:shadow-lg transition-shadow">
-                    <div class="block w-16 h-16 mb-6 rounded-2xl overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                        <img src="Rupee.jpeg" alt="Expensive Ads" class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-3">Expensive Ads</h4>
-                    <p class="text-sm md:text-base text-slate-600">
-                        Facebook and Instagram ads, or paying local influencers, costs a fortune. The price of customer acquisition is simply too high for local margins.
-                    </p>
-                </div>
-                
-                <!-- Problem 3 -->
-                <div class="bg-slate-50 rounded-2xl p-6 md:p-8 border border-slate-100 reveal delay-200 hover:shadow-lg transition-shadow sm:col-span-2 md:col-span-1">
-                    <div class="block w-16 h-16 mb-6 rounded-2xl overflow-hidden shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
-                        <img src="Mag Glass.jpeg" alt="Generic Search" class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-3">Generic Search</h4>
-                    <p class="text-sm md:text-base text-slate-600">
-                        Google helps people find a store's address, but it doesn't show them what's *inside* your shop right now. It wasn't built for local product discovery.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- The Solution (TrueVndr) -->
-    <section id="solution" class="py-16 md:py-24 bg-slate-900 text-white relative overflow-hidden">
-        <!-- Background Elements -->
-        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-brand-dark/20 to-transparent pointer-events-none"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-emerald-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-2 gap-12 md:gap-16 items-center">
-                
-                <!-- Left Content: Value Proposition -->
-                <div class="reveal text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-800 text-emerald-400 font-semibold text-xs mb-6 border border-slate-700">
-                        <i class="ph-fill ph-rocket-launch"></i> The Alternative
-                    </div>
-                    <h3 class="text-3xl md:text-4xl lg:text-5xl font-extrabold mb-4 md:mb-6 leading-tight text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-300">
-                        Designed strictly for local discovery.
-                    </h3>
-                    <p class="text-base md:text-lg text-slate-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        TrueVndr flips the model. We don't care about followers or likes. We connect high-intent local buyers directly with the products sitting on your shelves.
-                    </p>
-
-                    <ul class="space-y-6 text-left max-w-xl mx-auto lg:mx-0">
-                        <!-- Benefit 1 -->
-                        <li class="flex gap-4 items-start group cursor-default">
-                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500/20 transition-colors flex items-center justify-center mt-0.5 shrink-0 border border-emerald-500/20 group-hover:border-emerald-500/40 shadow-lg">
-                                <i class="ph ph-check text-emerald-400 text-base md:text-lg font-bold"></i>
-                            </div>
-                            <div>
-                                <h5 class="font-bold text-base md:text-lg text-white group-hover:text-emerald-50 transition-colors">Zero Followers Required</h5>
-                                <p class="text-slate-400 text-sm md:text-base mt-1.5 leading-relaxed">Join today, and your products are instantly public to everyone in your city using the app.</p>
-                            </div>
-                        </li>
-                        <!-- Benefit 2 -->
-                        <li class="flex gap-4 items-start group cursor-default">
-                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500/20 transition-colors flex items-center justify-center mt-0.5 shrink-0 border border-emerald-500/20 group-hover:border-emerald-500/40 shadow-lg">
-                                <i class="ph ph-check text-emerald-400 text-base md:text-lg font-bold"></i>
-                            </div>
-                            <div>
-                                <h5 class="font-bold text-base md:text-lg text-white group-hover:text-emerald-50 transition-colors">Post Live Offers</h5>
-                                <p class="text-slate-400 text-sm md:text-base mt-1.5 leading-relaxed">Running a weekend sale? Post an offer on TrueVndr and drive immediate foot traffic.</p>
-                            </div>
-                        </li>
-                        <!-- Benefit 3 -->
-                        <li class="flex gap-4 items-start group cursor-default">
-                            <div class="w-8 h-8 md:w-10 md:h-10 rounded-xl bg-emerald-500/10 group-hover:bg-emerald-500/20 transition-colors flex items-center justify-center mt-0.5 shrink-0 border border-emerald-500/20 group-hover:border-emerald-500/40 shadow-lg">
-                                <i class="ph ph-check text-emerald-400 text-base md:text-lg font-bold"></i>
-                            </div>
-                            <div>
-                                <h5 class="font-bold text-base md:text-lg text-white group-hover:text-emerald-50 transition-colors">No Marketing Costs</h5>
-                                <p class="text-slate-400 text-sm md:text-base mt-1.5 leading-relaxed">Stop draining your budget on expensive social media ads and overpriced influencers.</p>
-                            </div>
-                        </li>
+                    <ul class="showcase-rules">
+                        <li>Use clean and well-lit photographs.</li>
+                        <li>Show the actual storefront whenever possible.</li>
+                        <li>Keep the area visible in the photograph clean and presentable.</li>
+                        <li>Choose photographs that give customers a genuine idea of your business.</li>
+                        <li class="negative">Avoid blurry or heavily pixelated images.</li>
+                        <li class="negative">Avoid photographs with excessive text, watermarks or promotional graphics.</li>
                     </ul>
                 </div>
-                
-                <!-- Right Content: Premium White Comparison Table Graphic -->
-                <div class="bg-white text-slate-800 rounded-3xl border border-slate-100 shadow-2xl overflow-hidden reveal delay-200 relative">
-                    
-                    <div class="p-5 md:p-6 border-b border-slate-100 bg-slate-50/80 relative z-10 flex items-center justify-between">
-                        <h4 class="font-extrabold text-base md:text-lg text-slate-900">Platform Comparison</h4>
-                        <i class="ph-fill ph-scales text-brand-dark text-xl"></i>
+
+                <div class="showcase-block reveal" style="transition-delay: 0.15s;">
+                    <div class="showcase-header">
+                        <h3><i class="ph-fill ph-package text-brand"></i> For Product Images</h3>
                     </div>
-                    
-                    <!-- Scrollable Container for Mobile -->
-                    <div class="p-3 md:p-6 overflow-x-auto hide-scrollbar w-full relative z-10">
-                        <div class="min-w-[340px]">
-                            <!-- Table Header -->
-                            <div class="flex justify-between border-b border-slate-100 pb-4 mb-4 px-3">
-                                <span class="text-slate-400 font-bold text-xs md:text-sm uppercase tracking-widest w-1/3">Feature</span>
-                                <div class="flex gap-2 text-xs md:text-sm w-2/3 justify-end">
-                                    <span class="text-black font-extrabold w-24 text-center py-1">Social Media</span>
-                                    <span class="text-black font-extrabold w-24 text-center py-1">TrueVndr</span>
-                                </div>
+                    <ul class="showcase-rules">
+                        <li>Upload clear and sharp photographs.</li>
+                        <li>Make sure the product is the main focus.</li>
+                        <li>Use good lighting.</li>
+                        <li>Upload your best products.</li>
+                        <li class="negative">Avoid excessively edited photographs.</li>
+                        <li class="negative">Avoid misleading photographs.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Verification & Verified Plan -->
+    <section id="verified" class="section">
+        <div class="container">
+            <div class="grid grid-2" style="gap: var(--space-16);">
+                <div class="reveal">
+                    <span class="section-label">Authenticity</span>
+                    <h2 class="section-title">Business Verification</h2>
+                    <p class="section-desc" style="margin-bottom: 24px;">Truevndr takes business authenticity seriously.</p>
+                    <p style="margin-bottom: 24px; font-size: 16px;">Businesses may be required to provide information and documentation during the verification process to help establish the authenticity of their business. Depending on the applicable requirements, businesses may be asked to provide identification or business-related information.</p>
+                    <div class="trust-box">
+                        <h4 style="margin-bottom: 12px; display:flex; align-items:center; gap:8px; font-size: 18px;">
+                            <i class="ph-fill ph-shield-check text-success" style="font-size:28px;"></i> Why Verification Matters
+                        </h4>
+                        <p style="font-size:15px; margin:0; line-height: 1.6;">Verification helps maintain a more trustworthy ecosystem for both businesses and customers. Businesses are responsible for ensuring that the information they provide is accurate, current and authentic.</p>
+                    </div>
+                    <p style="font-size:13px; color:var(--text-muted); margin-top:24px; line-height: 1.5;">
+                        Truevndr may review submitted information before approving a business for listing, and reserves the right to reject, suspend or remove a business or its content where it does not meet applicable requirements.
+                    </p>
+                </div>
+
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="verified-card">
+                        <div class="badge-premium"><i class="ph-fill ph-star"></i> Optional Upgrade</div>
+                        <h3 style="font-size: 32px; margin-bottom: 12px;">Truevndr Verified</h3>
+                        <p style="font-size: 16px; color: var(--text-secondary); margin-bottom: 32px;">An optional plan designed for businesses that want access to additional Truevndr features and capabilities to understand how customers are interacting with their presence.</p>
+                        
+                        <div class="feature-grid">
+                            <div class="feature-item">
+                                <i class="ph-fill ph-video-camera"></i>
+                                <div><p>Additional Content</p><span>Unlock Video content features</span></div>
                             </div>
-                            
-                            <!-- Table Rows -->
-                            <div class="space-y-2">
-                                <!-- Row 1 -->
-                                <div class="flex justify-between items-center group hover:bg-slate-50 p-2.5 md:p-3 rounded-xl transition-colors">
-                                    <span class="text-slate-700 font-bold text-sm md:text-base w-1/3 flex items-center gap-2">
-                                        <i class="ph-fill ph-users text-brand-dark"></i> Audience
-                                    </span>
-                                    <div class="flex gap-2 w-2/3 justify-end items-center">
-                                        <span class="text-red-600 bg-red-50 border border-red-200/80 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-medium">Global</span>
-                                        <span class="text-emerald-700 bg-emerald-100/90 border border-emerald-300 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-extrabold shadow-xs">Local Buyers</span>
-                                    </div>
-                                </div>
-                                
-                                <!-- Row 2 -->
-                                <div class="flex justify-between items-center group hover:bg-slate-50 p-2.5 md:p-3 rounded-xl transition-colors">
-                                    <span class="text-slate-700 font-bold text-sm md:text-base w-1/3 flex items-center gap-2">
-                                        <i class="ph-fill ph-eye text-brand-dark"></i> Visibility
-                                    </span>
-                                    <div class="flex gap-2 w-2/3 justify-end items-center">
-                                        <span class="text-red-600 bg-red-50 border border-red-200/80 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-medium leading-tight px-1">Needs Followers</span>
-                                        <span class="text-emerald-700 bg-emerald-100/90 border border-emerald-300 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-extrabold shadow-xs">Instant</span>
-                                    </div>
-                                </div>
-                                
-                                <!-- Row 3 -->
-                                <div class="flex justify-between items-center group hover:bg-slate-50 p-2.5 md:p-3 rounded-xl transition-colors">
-                                    <span class="text-slate-700 font-bold text-sm md:text-base w-1/3 flex items-center gap-2">
-                                        <i class="ph-fill ph-currency-inr text-brand-dark"></i> Ad Costs
-                                    </span>
-                                    <div class="flex gap-2 w-2/3 justify-end items-center">
-                                        <span class="text-red-600 bg-red-50 border border-red-200/80 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-bold">Very High</span>
-                                        <span class="text-emerald-700 bg-emerald-100/90 border border-emerald-300 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-extrabold shadow-xs">Very Low</span>
-                                    </div>
-                                </div>
-                                
-                                <!-- Row 4 -->
-                                <div class="flex justify-between items-center group hover:bg-slate-50 p-2.5 md:p-3 rounded-xl transition-colors">
-                                    <span class="text-slate-700 font-bold text-sm md:text-base w-1/3 flex items-center gap-2">
-                                        <i class="ph-fill ph-target text-brand-dark"></i> Goal
-                                    </span>
-                                    <div class="flex gap-2 w-2/3 justify-end items-center">
-                                        <span class="text-red-600 bg-red-50 border border-red-200/80 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-medium">Engagement</span>
-                                        <span class="text-emerald-700 bg-emerald-100/90 border border-emerald-300 py-1.5 rounded-lg text-xs md:text-sm w-24 text-center font-extrabold shadow-xs">Sales</span>
-                                    </div>
-                                </div>
+                            <div class="feature-item">
+                                <i class="ph-fill ph-tag"></i>
+                                <div><p>Offers</p><span>Included as part of the package</span></div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="ph-fill ph-chart-line-up"></i>
+                                <div><p>Performance Insights</p><span>Track Profile & Product views</span></div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="ph-fill ph-heart"></i>
+                                <div><p>Engagement Metrics</p><span>Wishlist & Share insights</span></div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="ph-fill ph-map-pin-line"></i>
+                                <div><p>Directions Opened</p><span>Monitor physical footfall intent</span></div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="ph-fill ph-star-half"></i>
+                                <div><p>Reviews & More</p><span>Access related business features</span></div>
                             </div>
                         </div>
+                        <p style="font-size: 11px; color: var(--text-muted); margin-top: 32px; margin-bottom: 0; line-height: 1.5;">Feature availability may depend on the current Truevndr plan and platform configuration. Truevndr Verified is optional.</p>
                     </div>
-                </div>
-                
-            </div>
-        </div>
-    </section>
-
-    <!-- How it Works (Steps) -->
-    <section id="how-it-works" class="py-16 md:py-24 bg-slate-50 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16 reveal">
-                <h2 class="text-brand-dark font-bold tracking-wide uppercase text-xs md:text-sm mb-3">Simple Process</h2>
-                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900">How to get Started</h3>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-10 md:gap-8 relative">
-                <!-- Connecting Line (Desktop) -->
-                <div class="hidden md:block absolute top-[40px] left-[16%] right-[16%] h-0.5 bg-slate-200 z-0"></div>
-
-                <!-- Step 1 -->
-                <div class="relative z-10 flex flex-col items-center text-center reveal">
-                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white border-2 border-brand-light text-brand-dark font-bold text-xl md:text-2xl flex items-center justify-center mb-4 md:mb-6 shadow-lg">
-                        1
-                    </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-2">Create Profile</h4>
-                    <p class="text-sm md:text-base text-slate-600 max-w-[250px]">Takes 2 minutes. Add your shop details, location, and operating hours.</p>
-                </div>
-
-                <!-- Step 2 -->
-                <div class="relative z-10 flex flex-col items-center text-center reveal delay-100">
-                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-brand-dark text-white font-bold text-xl md:text-2xl flex items-center justify-center mb-4 md:mb-6 shadow-premium">
-                        2
-                    </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-2">Post Products & Offers</h4>
-                    <p class="text-sm md:text-base text-slate-600 max-w-[250px]">Upload photos of what's in store. Instantly broadcast discounts to the city.</p>
-                </div>
-
-                <!-- Step 3 -->
-                <div class="relative z-10 flex flex-col items-center text-center reveal delay-200">
-                    <div class="w-16 h-16 md:w-20 md:h-20 rounded-2xl bg-white border-2 border-brand-light text-brand-dark font-bold text-xl md:text-2xl flex items-center justify-center mb-4 md:mb-6 shadow-lg">
-                        3
-                    </div>
-                    <h4 class="text-lg md:text-xl font-bold text-slate-900 mb-2">Welcome Customers</h4>
-                    <p class="text-sm md:text-base text-slate-600 max-w-[250px]">Local buyers see your items on their TrueVndr feed and walk directly into your shop.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Join / Registration Form (Enhanced with Google Forms) -->
-    <section id="join" class="py-16 md:py-24 bg-white relative">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-brand-50 rounded-3xl p-6 md:p-12 border border-brand-100 shadow-xl relative overflow-hidden reveal">
-                <!-- Decorative Circle -->
-                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-brand-light opacity-10 rounded-full blur-3xl"></div>
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Support</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list reveal">
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">What is Truevndr Business?<i class="ph ph-caret-down faq-icon"></i></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Truevndr Business is the dedicated app that allows businesses to create and manage their presence on Truevndr.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">What type of businesses can join Truevndr?<i class="ph ph-caret-down faq-icon"></i></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Eligible local businesses across Fashion, Food and Lifestyle & Services can apply to join Truevndr.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Can a small local shop join?<i class="ph ph-caret-down faq-icon"></i></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. Truevndr is designed to help local businesses of different sizes build their digital presence.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Can a home-based business join?<i class="ph ph-caret-down faq-icon"></i></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Eligible home-based businesses may apply, depending on the nature of the business and applicable Truevndr requirements.</div></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" aria-expanded="false">Can I select more than one category?<i class="ph ph-caret-down faq-icon"></i></button>
+                    <div class="faq-answer"><div class="faq-answer-inner">Yes. If your business deals in multiple types of products or services, you can select relevant categories and subcategories.</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration / Join Section -->
+    <section id="join" class="section">
+        <div class="container">
+            <div class="registration-wrapper reveal">
+                <div class="reg-bg-blob"></div>
                 
-                <div class="grid lg:grid-cols-2 gap-10 md:gap-12 items-center relative z-10">
-                    <!-- Left Side Text -->
-                    <div class="text-center lg:text-left">
-                        <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">Start Growing Your Local Business Today</h3>
-                        <p class="text-sm md:text-base text-slate-700 mb-6">
-                            Join the TRUEVNDR community and secure your digital storefront for life with an exclusive launch offer. Register now for free.
-                        </p>
-                        <ul class="space-y-3 mb-8 text-left max-w-[280px] mx-auto lg:mx-0">
-                            <li class="flex items-center gap-3 text-slate-700 font-medium">
-                                <i class="ph-fill ph-check-circle text-brand-light text-xl"></i> No credit card required
-                            </li>
-                            <li class="flex items-center gap-3 text-slate-700 font-medium">
-                                <i class="ph-fill ph-check-circle text-brand-light text-xl"></i> Fast 2-minute setup
-                            </li>
-                            <li class="flex items-center gap-3 text-slate-700 font-medium">
-                                <i class="ph-fill ph-check-circle text-brand-light text-xl"></i> Dedicated support
-                            </li>
+                <div class="registration-grid">
+                    <div class="reg-content">
+                        <h2>Start Growing Your Local Business Today</h2>
+                        <p>Join the TRUEVNDR community and secure your digital storefront for life with an exclusive launch offer. Register now for free.</p>
+                        <ul class="reg-benefits">
+                            <li><i class="ph-fill ph-check-circle"></i> No credit card required</li>
+                            <li><i class="ph-fill ph-check-circle"></i> Fast 2-minute setup</li>
+                            <li><i class="ph-fill ph-check-circle"></i> Dedicated support</li>
                         </ul>
+                        <div style="margin-top: 48px;">
+                            <span style="font-size: 15px; font-weight: 700; color: var(--text-secondary); display: block; margin-bottom: 12px;">Already applied or want to manage your store?</span>
+                            <a href="#" class="btn btn-outline download-apk-btn" style="padding: 14px 28px; font-size: 15px; background: rgba(255,255,255,0.8); backdrop-filter: blur(10px);">
+                                <i class="ph-fill ph-download-simple"></i> Download Truevndr Business App
+                            </a>
+                        </div>
                     </div>
 
-                    <!-- Right Side: Beautiful Google Form CTA -->
-                    <div class="bg-white p-6 md:p-10 rounded-3xl shadow-xl border border-slate-100 flex flex-col justify-center items-center text-center relative overflow-hidden">
-                        <!-- Top decorative border -->
-                        <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-brand-dark to-brand-light"></div>
-                        
-                        <!-- Google Forms Icon representation -->
-                        <div class="w-20 h-20 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-6 shadow-sm border border-blue-100">
-                            <i class="ph-fill ph-file-text text-4xl"></i>
-                        </div>
-                        
-                        <h4 class="text-2xl font-bold text-slate-900 mb-3">Partner Application</h4>
-                        <p class="text-slate-600 mb-8 max-w-xs text-sm md:text-base">
-                            We use Google Forms to securely collect your business details. It takes less than 2 minutes to complete.
-                        </p>
-                        
-                        <!-- The Google Form Link -->
-                        <a href="https://forms.gle/GjNxpeiN18MusvrB7" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-dark hover:bg-brand-light text-white font-bold py-4 rounded-xl transition-all shadow-md hover:shadow-premium-hover flex items-center justify-center gap-2 text-lg">
-                            Open Registration Form <i class="ph ph-arrow-square-out text-xl"></i>
+                    <div class="reg-form-card">
+                        <div class="form-icon"><i class="ph-fill ph-file-text"></i></div>
+                        <h3>Partner Application</h3>
+                        <p style="font-size: 16px; line-height: 1.5;">We use Google Forms to securely collect your business details. It takes less than 2 minutes to complete.</p>
+                        <a href="https://forms.gle/GjNxpeiN18MusvrB7" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; font-size: 18px; padding: 18px; margin-top: 16px;">
+                            Open Registration Form <i class="ph-bold ph-arrow-square-out"></i>
                         </a>
-                        
-                        <p class="text-xs text-slate-400 mt-5 flex items-center gap-1.5 font-medium uppercase tracking-wider">
-                            <i class="ph-fill ph-lock-key"></i> Safe & Secure
-                        </p>
+                        <div style="margin-top: 32px; font-size: 12px; color: var(--text-muted); display: flex; align-items: center; justify-content: center; gap: 6px; text-transform: uppercase; font-weight: 800; letter-spacing: 0.1em;">
+                            <i class="ph-fill ph-lock-key" style="font-size: 16px;"></i> Secure Application
+                        </div>
                     </div>
                 </div>
             </div>
@@ -544,162 +865,222 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-slate-900 pt-12 md:pt-16 pb-6 md:pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12 mb-10 md:mb-12">
-                <!-- Brand Column -->
-                <div class="col-span-1 sm:col-span-2">
-                    <!-- Footer Logo with Text -->
-                    <a href="#" class="inline-flex items-center gap-3 mb-4 transition-transform hover:scale-105 duration-300">
-                        <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="TrueVndr Logo" class="w-12 h-12 md:w-14 md:h-14 object-cover rounded-full shadow-lg">
-                        <img src="Truevndrwhite.png" alt="TrueVndr" class="h-8 md:h-10 w-auto object-contain">
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" style="display:flex; align-items:center; gap:8px; margin-bottom: 20px;">
+                        <img src="WhatsApp Image 2026-08-11 at 5.35.14 PM.jpeg" alt="Truevndr Icon" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(255,255,255,0.15);">
+                        <img src="Truevndrwhite.png" alt="Truevndr" style="height: 30px; width: auto;">
                     </a>
-                    <p class="text-slate-400 text-sm leading-relaxed max-w-sm mb-4">
-                        The ultimate local discovery platform. Bridging the gap between high-quality local vendors and customers searching for products in their city.
-                    </p>
-                    
-                    <!-- Email Contact -->
-                    <a href="mailto:truevndr@gmail.com" class="inline-flex items-center gap-2 text-slate-300 hover:text-brand-light font-medium text-sm mb-6 transition-colors duration-300">
-                        <i class="ph-fill ph-envelope-simple text-xl"></i> truevndr@gmail.com
-                    </a>
-
-                    <div class="flex gap-3 md:gap-4">
-                        <a href="https://www.instagram.com/truevndr?igsh=Y2E4MWt5NGswNXRk&utm_source=qr" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-dark flex items-center justify-center text-slate-300 transition-colors">
-                            <i class="ph-fill ph-instagram-logo text-lg"></i>
-                            <a href="#" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-dark flex items-center justify-center text-slate-300 transition-colors">
-                                <i class="ph-fill ph-linkedin-logo text-lg"></i>
-                            </a>
-                        <a href="https://www.facebook.com/share/1V9cmzXRHu/" class="w-10 h-10 rounded-full bg-slate-800 hover:bg-brand-dark flex items-center justify-center text-slate-300 transition-colors">
-                            <i class="ph-fill ph-facebook-logo text-lg"></i>
-                        </a>
+                    <p>The premium local discovery platform connecting businesses with customers in their city.</p>
+                </div>
+                
+                <div>
+                    <h4 class="footer-title">Platform</h4>
+                    <div class="footer-links">
+                        <a href="#how-it-works">How it Works</a>
+                        <a href="#join">Register Business</a>
+                        <a href="#" class="download-apk-btn">Download APK</a>
                     </div>
                 </div>
 
-                <!-- Links Column 1 -->
                 <div>
-                    <h4 class="text-white font-bold mb-3 md:mb-4">Platform</h4>
-                    <ul class="space-y-2 md:space-y-3">
-                        <li><a href="#how-it-works" class="text-slate-400 hover:text-brand-light text-sm transition-colors">How it Works</a></li>
-                        <li><a href="#problem" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Vendor Benefits</a></li>
-                        <li><a href="#join" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Pricing</a></li>
-                        <li><a href="#join" class="text-slate-400 hover:text-brand-light text-sm transition-colors">FAQ</a></li>
-                    </ul>
-                </div>
-
-                <!-- Links Column 2 -->
-                <div>
-                    <h4 class="text-white font-bold mb-3 md:mb-4">Legal & Support</h4>
-                    <ul class="space-y-2 md:space-y-3">
-                        <li><a href="mailto:truevndr@gmail.com" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Contact Us</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Privacy Policy</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Terms of Service</a></li>
-                        <li><a href="#" class="text-slate-400 hover:text-brand-light text-sm transition-colors">Vendor Guidelines</a></li>
-                    </ul>
+                    <h4 class="footer-title">Legal & Support</h4>
+                    <div class="footer-links">
+                        <a href="#verified">Verification</a>
+                        <a href="#faq">FAQ</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
                 </div>
             </div>
 
-            <div class="border-t border-slate-800 pt-6 md:pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-                <p class="text-slate-500 text-xs md:text-sm">
-                    &copy; <span id="year"></span> TrueVndr. All rights reserved.
-                </p>
-                <div class="text-slate-500 text-xs md:text-sm flex items-center gap-1">
-                    Made for Local Businesses
-                </div>
+            <div class="footer-bottom">
+                <p>&copy; <script>document.write(new Date().getFullYear())</script> Truevndr. All rights reserved.</p>
+                <p>Designed for local businesses.</p>
             </div>
         </div>
     </footer>
 
-    <!-- JavaScript Interactions -->
+    <!-- Vanilla JS Logic -->
     <script>
-        // Set dynamic year in footer
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // --- GLOBAL LOADER LOGIC ---
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('global-loader');
+        document.addEventListener('DOMContentLoaded', () => {
             
+            // 1. Global Loader Removal
+            const loader = document.getElementById('global-loader');
             setTimeout(() => {
                 loader.style.opacity = '0';
                 setTimeout(() => {
                     loader.style.display = 'none';
-                    document.body.classList.remove('overflow-y-hidden');
+                    document.body.classList.remove('no-scroll');
                 }, 700); 
-            }, 800); 
-        });
+            }, 800);
 
-        // Mobile Menu Toggle
-        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-        const icon = mobileMenuBtn.querySelector('i');
+            // 2. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+            let isMenuOpen = false;
 
-        function toggleMenu() {
-            if (mobileMenu.classList.contains('menu-hidden')) {
-                mobileMenu.classList.remove('menu-hidden');
-                mobileMenu.classList.add('menu-visible');
-                icon.classList.remove('ph-list');
-                icon.classList.add('ph-x');
-                mobileMenuBtn.classList.add('bg-brand-50', 'text-brand-dark');
-                mobileMenuBtn.classList.remove('bg-slate-100', 'text-slate-600');
-            } else {
-                mobileMenu.classList.remove('menu-visible');
-                mobileMenu.classList.add('menu-hidden');
-                icon.classList.remove('ph-x');
-                icon.classList.add('ph-list');
-                mobileMenuBtn.classList.remove('bg-brand-50', 'text-brand-dark');
-                mobileMenuBtn.classList.add('bg-slate-100', 'text-slate-600');
-            }
-        }
+            const toggleMenu = () => {
+                isMenuOpen = !isMenuOpen;
+                if (isMenuOpen) {
+                    mobileMenu.classList.add('active');
+                    mobileMenuBtn.innerHTML = '<i class="ph ph-x"></i>';
+                    if(loader.style.display === 'none') {
+                        document.body.style.overflow = 'hidden';
+                    }
+                } else {
+                    mobileMenu.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="ph ph-list"></i>';
+                    document.body.style.overflow = '';
+                }
+            };
 
-        mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileMenuBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (isMenuOpen) toggleMenu();
+                });
+            });
 
-        // Close mobile menu on link click
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if(mobileMenu.classList.contains('menu-visible')) {
-                    toggleMenu();
+            // 3. Sticky Navbar
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }, { passive: true });
+
+            // 4. Scroll Reveal Animation
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.1,
+                rootMargin: "0px 0px -50px 0px"
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+            
+            // 5. Category Tabs Explorer
+            const tabs = document.querySelectorAll('.cat-tab');
+            const panes = document.querySelectorAll('.category-pane');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panes.forEach(p => p.classList.remove('active'));
+                    tab.classList.add('active');
+                    const targetId = tab.getAttribute('data-target');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // 6. FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const button = item.querySelector('.faq-question');
+                const answer = item.querySelector('.faq-answer');
+                
+                button.addEventListener('click', () => {
+                    const isActive = item.classList.contains('active');
+                    faqItems.forEach(faq => {
+                        faq.classList.remove('active');
+                        faq.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                        faq.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+
+                    if (!isActive) {
+                        item.classList.add('active');
+                        button.setAttribute('aria-expanded', 'true');
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+
+            // 7. Interactive Discovery Mockup Logic
+            const mockData = [
+                { cat: 'fashion', name: 'Elite Boutique', desc: 'Premium clothing & sarees', icon: 'ph-dress' },
+                { cat: 'food', name: 'Bakers Delight', desc: 'Fresh cakes & pastries', icon: 'ph-cake' },
+                { cat: 'fashion', name: 'StepRight Shoes', desc: 'Sneakers & formal wear', icon: 'ph-sneaker' },
+                { cat: 'food', name: 'Spice Route', desc: 'Authentic local cuisine', icon: 'ph-cooking-pot' }
+            ];
+
+            const mockResults = document.getElementById('mockupResults');
+            const mockTabs = document.querySelectorAll('.dui-cat-chip');
+
+            const renderMockData = (filterCat) => {
+                mockResults.innerHTML = '';
+                const filtered = filterCat === 'all' ? mockData : mockData.filter(item => item.cat === filterCat);
+                filtered.forEach(item => {
+                    const html = `
+                        <div class="dui-card">
+                            <div class="dui-card-img"><i class="ph ${item.icon}"></i></div>
+                            <div class="dui-card-info">
+                                <h4>${item.name}</h4>
+                                <p>${item.desc}</p>
+                                <div class="dui-card-meta"><i class="ph-fill ph-star" style="color:#F59E0B"></i> 4.8 • 1.2 km away</div>
+                            </div>
+                        </div>
+                    `;
+                    mockResults.insertAdjacentHTML('beforeend', html);
+                });
+            };
+
+            renderMockData('all');
+            mockTabs.forEach(tab => {
+                tab.addEventListener('click', (e) => {
+                    mockTabs.forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    renderMockData(e.target.getAttribute('data-mock-cat'));
+                });
+            });
+
+            // 8. INSTALLATION MODAL LOGIC
+            const installModal = document.getElementById('installModal');
+            const downloadLinks = document.querySelectorAll('.download-apk-btn');
+            const modalCloseBtn = document.querySelector('.modal-close');
+
+            downloadLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Show the guide modal
+                    installModal.classList.add('active');
+                    
+                    // Trigger the actual file download automatically after 1.5 seconds
+                    setTimeout(() => {
+                        const a = document.createElement('a');
+                        a.href = 'app-release.apk';
+                        a.download = 'app-release.apk';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                    }, 1500);
+                });
+            });
+
+            // Close modal when X is clicked
+            modalCloseBtn.addEventListener('click', () => {
+                installModal.classList.remove('active');
+            });
+            
+            // Close modal when clicking outside the box
+            installModal.addEventListener('click', (e) => {
+                if (e.target === installModal) {
+                    installModal.classList.remove('active');
                 }
             });
-        });
 
-        // Close menu if clicking outside
-        document.addEventListener('click', (e) => {
-            if (mobileMenu.classList.contains('menu-visible') && !mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
-                toggleMenu();
-            }
-        });
-
-        // Sticky Navbar Glass Effect
-        const header = document.querySelector('header');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 20) {
-                header.classList.add('shadow-md');
-            } else {
-                header.classList.remove('shadow-md');
-            }
-        });
-
-        // Scroll Reveal Animation 
-        const revealElements = document.querySelectorAll('.reveal');
-        
-        const revealCallback = (entries, observer) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    observer.unobserve(entry.target); 
-                }
-            });
-        };
-
-        const revealOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -30px 0px"
-        };
-
-        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
-        
-        revealElements.forEach(el => {
-            revealObserver.observe(el);
         });
     </script>
 </body>
